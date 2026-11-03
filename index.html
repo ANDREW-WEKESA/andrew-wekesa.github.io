@@ -243,6 +243,57 @@ const FILES={
 
 const PROJECTS=[
   {
+    title:'Pharmacy Management System 💊',
+    desc:'Production-grade multi-location pharmacy management system with real-time inventory, POS, automated backups, smart notifications, and comprehensive reporting. Built on Cloudflare Workers edge network.',
+    link:'pharmacy-standalone.andrewwekesa675.workers.dev',
+    github:'github.com/ANDREW-WEKESA/PHARMACY',
+    status:'Live',color:'var(--green)',
+    readme:`# Pharmacy Management System 💊
+
+## Overview
+A comprehensive, production-ready pharmacy management system built for multi-location pharmacy owners. Enables real-time inventory management, sales tracking, staff coordination, and automated reporting across multiple pharmacy locations on Cloudflare's global edge network.
+
+## Key Features
+- **Multi-Pharmacy Management**: Manage multiple locations from one dashboard with real-time switching
+- **Smart Notifications**: Real-time alerts for high-value sales, after-hours transactions, large discounts, and security events
+- **Automated Backups**: Weekly automated backups (Sundays 2 AM) generating 9 comprehensive CSV reports per pharmacy
+- **Point of Sale (POS)**: Fast barcode search, real-time stock validation, instant receipts, automatic inventory updates
+- **Inventory Management**: Real-time tracking with low stock warnings, expiry monitoring, batch management
+- **Advanced Reporting**: Daily cash-ups, sales summaries, payment breakdowns, expense tracking, commission calculations
+- **Modern UI/UX**: Light/Dark theme, fully responsive mobile design, glassmorphism styling
+
+## Tech Stack
+- **Backend**: Cloudflare Workers (Serverless), D1 Database (SQLite edge), JWT auth, Cron Triggers
+- **Frontend**: React 18, Vite, React Router v6, Context API, Custom CSS
+- **DevOps**: Wrangler CLI, GitHub, Cloudflare global CDN (200+ data centers)
+- **Security**: Bcrypt password hashing, RBAC, pharmacy-level data isolation, SQL injection prevention
+
+## Architecture Highlights
+- Edge computing with sub-50ms response times worldwide
+- 12 normalized database tables with proper relationships
+- Role-based access control (Owner/Manager/Staff)
+- Automated weekly backup service
+- Real-time notification system
+- Mobile-responsive design with touch optimization
+
+## Performance
+- Frontend: 191.58 KB (43.62 KB gzipped)
+- API Response: <100ms average
+- Uptime: 99.9% (Cloudflare SLA)
+- Zero cold starts, automatic scaling
+
+## Business Impact
+Reduced manual reporting from hours to seconds, real-time insights across all locations, automated security alerts, compliance-ready audit trails, serverless cost efficiency.
+
+## Status
+🟢 Live in Production
+
+## Links
+- Live: https://pharmacy-standalone.andrewwekesa675.workers.dev
+- GitHub: https://github.com/ANDREW-WEKESA/PHARMACY
+- Demo: admin@pharmacy.com / SecurePassword2026!`
+  },
+  {
     title:'SmartBursary â€” NG-CDF Management System',
     desc:'Full-stack government bursary management system for Kenya\'s National Government Constituency Development Fund. Digitizes the entire application, review, and award process across 15 constituencies. Students apply online, admins review and approve, PDF award letters generated automatically.',
     link:'smart-bursary-xijg-git-main-andrew-wekesas-projects.vercel.app',
@@ -645,7 +696,7 @@ function cmdSkills(){
 function cmdStats(){
   blank();print(`  <span style="color:var(--yellow);font-weight:700">[ STATS ]</span>`,'white');blank();
   const grid=document.createElement('div');grid.className='stat-grid';
-  [['7','PROJECTS'],['3+','YEARS CODING'],['Y3','BSc YEAR'],['7','LIVE APPS'],['2','KENYAN APIs'],['âˆž','REQUIREMENTS'],['ðŸ‡°ðŸ‡ª','KENYA'],['ðŸŒ','MISSION']].forEach(([val,lbl])=>{const c=document.createElement('div');c.className='stat-card';c.innerHTML=`<div class="stat-val">${val}</div><div class="stat-lbl">${lbl}</div>`;grid.appendChild(c);});
+  [['9','PROJECTS'],['3+','YEARS CODING'],['Y3','BSc YEAR'],['9','LIVE APPS'],['2','KENYAN APIs'],['âˆž','REQUIREMENTS'],['ðŸ‡°ðŸ‡ª','KENYA'],['ðŸŒ','MISSION']].forEach(([val,lbl])=>{const c=document.createElement('div');c.className='stat-card';c.innerHTML=`<div class="stat-val">${val}</div><div class="stat-lbl">${lbl}</div>`;grid.appendChild(c);});
   output.appendChild(grid);blank();output.scrollTop=output.scrollHeight;
 }
 
