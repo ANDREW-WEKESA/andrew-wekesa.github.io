@@ -54,14 +54,9 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2) 20%,var(--border2) 80%,transparent);margin:6px 0}
 @keyframes slideIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}
 .boot-line{animation:slideIn .18s ease forwards;opacity:0}
-.project-card{border:1px solid var(--border2);border-left:3px solid var(--green);padding:12px 16px;margin:5px 0;background:var(--green-faint);border-radius:0 6px 6px 0;position:relative;overflow:hidden;transition:all .3s ease}
-.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,136,.04),transparent 60%);pointer-events:none;transition:opacity .3s}
-.project-card:hover{border-left-color:var(--cyan);background:rgba(0,229,255,.05);transform:translateX(2px);box-shadow:0 4px 12px rgba(0,255,136,.1)}
-.project-card:hover::before{opacity:1.5}
-.readme-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease,padding .3s ease,margin .3s ease}
-.readme-body.open{max-height:3000px;opacity:1;margin-top:14px;padding-top:14px;border-top:1px solid var(--border2)}
-.readme-toggle{transition:transform .3s ease,color .3s ease}
-.readme-toggle.open{transform:rotate(90deg);color:var(--green)!important}
+.project-card{border:1px solid var(--border2);border-left:3px solid var(--green);padding:12px 16px;margin:5px 0;background:var(--green-faint);border-radius:0 6px 6px 0;position:relative;overflow:hidden;transition:border-color .2s,background .2s}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,136,.04),transparent 60%);pointer-events:none}
+.project-card:hover{border-left-color:var(--cyan);background:rgba(0,229,255,.05)}
 .p-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .p-title{color:var(--yellow);font-weight:700;font-size:13px}
 .p-status{font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid;font-weight:500;letter-spacing:.05em}
@@ -248,94 +243,28 @@ const FILES={
 
 const PROJECTS=[
   {
-    title:'Pharmacy Management System 💊',
-    desc:'Production-grade multi-location pharmacy management system with real-time inventory, POS, automated backups, smart notifications, and comprehensive reporting. Built on Cloudflare Workers edge network.',
-    link:'pharmacy-standalone.andrewwekesa675.workers.dev',
-    github:'github.com/ANDREW-WEKESA/PHARMACY',
-    status:'Live',color:'var(--green)',
-    readme:`# Pharmacy Management System 💊
-
-## 🎯 The Challenge
-Pharmacy owners across Kenya struggle with fragmented systems — paper ledgers for inventory, Excel for sales, WhatsApp for staff communication. When managing multiple locations, chaos multiplies. Stock runs out without warning. High-value sales slip through unnoticed. Manual reporting takes hours.
-
-## ✨ The Solution
-I built a comprehensive cloud-native pharmacy management system that unifies everything under one roof. From the first barcode scan to automated weekly backups, every aspect is designed for efficiency.
-
-**What Makes It Special:**
-- **Multi-Location Magic**: Switch between pharmacies in real-time. One owner dashboard rules them all.
-- **Smart Alerts That Actually Matter**: Get notified about high-value sales (>Ksh 10,000), after-hours transactions, suspicious discounts. Security built-in.
-- **Zero-Maintenance Backups**: Every Sunday at 2 AM, the system generates 9 CSV reports per pharmacy. Sales, inventory, customers, suppliers — all archived automatically.
-- **Lightning-Fast POS**: Scan barcode → validate stock → print receipt. Done in seconds. Mobile-friendly for counter staff.
-- **Inventory Intelligence**: Low stock warnings, expiry monitoring, batch tracking. Never run out of critical medicine again.
-- **Reports That Tell Stories**: Daily cash-ups, payment breakdowns, commission calculations. Business insights at your fingertips.
-
-## 🏗️ How It's Built
-- **Edge-First Architecture**: Cloudflare Workers + D1 Database means <50ms response times from anywhere in Kenya (or the world)
-- **Serverless & Cost-Efficient**: Pay only for what you use. No idle server costs.
-- **12-Table Schema**: Normalized for data integrity. Foreign keys, indexes, soft deletes — the works.
-- **React SPA**: Modern frontend with light/dark theme, glassmorphism UI, mobile-responsive.
-- **Security-First**: JWT auth, bcrypt passwords, RBAC, SQL injection prevention, pharmacy-level data isolation.
-
-## 📊 Real-World Impact
-- Manual reporting: **hours → seconds**
-- Multi-location visibility: **impossible → real-time**
-- Security incidents: **discovered late → alerted instantly**
-- Backup compliance: **manual nightmare → fully automated**
-- Server costs: **monthly bills → near-zero (serverless)**
-
-## 🚀 What I Learned
-Building this taught me production-grade serverless architecture. Cloudflare's edge network is *insanely fast*. D1 SQLite at the edge is a game-changer for Kenya. Cron triggers for backups are rock-solid. And most importantly: real businesses need *systems that just work*, not fancy features.
-
-## � Try It Live
-- **Live Demo**: https://pharmacy-standalone.andrewwekesa675.workers.dev
-- **GitHub**: https://github.com/ANDREW-WEKESA/PHARMACY
-- **Demo Login**: admin@pharmacy.com / SecurePassword2026!
-- **Status**: 🟢 Production-Ready · 99.9% Uptime · 191KB gzipped`
-  },
-  {
     title:'SmartBursary â€” NG-CDF Management System',
     desc:'Full-stack government bursary management system for Kenya\'s National Government Constituency Development Fund. Digitizes the entire application, review, and award process across 15 constituencies. Students apply online, admins review and approve, PDF award letters generated automatically.',
     link:'smart-bursary-xijg-git-main-andrew-wekesas-projects.vercel.app',
     github:'github.com/ANDREW-WEKESA/SmartBursary',
     status:'Live',color:'var(--blue)',
-    readme:`# SmartBursary — NG-CDF Management System 🎓
+    readme:`# SmartBursary — NG-CDF Management System
 
-## 🎯 The Problem
-Every year, thousands of bright Kenyan students miss out on NG-CDF bursaries because of broken manual processes. Applications get lost in piles of paper. Committee members review files in chaos. Award letters are handwritten. Parents wait months without updates. The system designed to help students… fails them.
+## Overview
+SmartBursary is a production-ready bursary management system for Kenya's National Government Constituency Development Fund (NG-CDF). It digitizes the entire bursary lifecycle from student application to award letter generation, making education funding transparent, efficient, and accessible.
 
-## ✨ The Solution I Built
-SmartBursary digitizes the *entire* NG-CDF bursary lifecycle — from student application to PDF award letter. It's not just a form; it's a complete workflow system built for transparency and speed.
+## Key Features
+- Smart forms with auto-fill from student profiles
+- 15 real Kenya constituencies
+- 8-stage workflow: Submitted → Under Review → Verification → Committee Review → Approved/Rejected/Disbursed
+- PDF award letter generation
+- Email & SMS notifications (SendGrid + Africa's Talking)
+- Complete audit logging
 
-**Key Innovations:**
-- **Smart Application Forms**: Auto-fill from student profiles. Apply once, benefit forever.
-- **8-Stage Workflow**: Submitted → Under Review → Verification → Committee Review → Approved/Rejected/Disbursed. Every step tracked, every decision logged.
-- **15 Real Constituencies**: Built with actual Kenya constituency data. Ready for nationwide rollout.
-- **Instant PDF Award Letters**: Click generate, download official letter. No more manual typing.
-- **SMS + Email Notifications**: Students and parents get updates at every stage via Africa's Talking and SendGrid.
-- **Complete Audit Trail**: Every click, every status change, every approval logged. Full transparency for taxpayers.
-
-## 🏗️ Technical Architecture
-- **Frontend**: React + Vite for lightning-fast UI
-- **Backend**: FastAPI (Python) for high-performance APIs
-- **Database**: PostgreSQL with proper normalization and indexes
-- **Deployment**: Vercel (frontend) + Render (backend)
-- **Integrations**: Africa's Talking (SMS), SendGrid (Email), PDF generation library
-
-## 📊 Real Impact
-- Application time: **days of travel → 10 minutes online**
-- Review workflow: **chaotic paper trails → structured pipeline**
-- Award letters: **hours of typing → instant PDF generation**
-- Parent updates: **"call the office" → automated SMS/email**
-- Audit compliance: **impossible → complete digital trail**
-
-## 🚀 What I Learned
-Building SmartBursary taught me how government systems *should* work. Fast. Transparent. Accessible. I learned FastAPI (Python's fastest framework), integrated real Kenyan APIs (Africa's Talking!), and tackled complex multi-stage workflows. Most importantly: technology can genuinely improve lives when built with empathy.
-
-## 🔗 See It Live
-- **Live System**: https://smart-bursary-xijg-git-main-andrew-wekesas-projects.vercel.app/
-- **GitHub**: https://github.com/ANDREW-WEKESA/SmartBursary
-- **Status**: 🟢 Production-Ready · Waiting for NG-CDF Deployment`
-  },
+## Tech Stack
+- Frontend: React + Vite
+- Backend: FastAPI (Python)
+- Database: PostgreSQL
 - Deployment: Vercel + Render
 
 ## Status
@@ -351,42 +280,29 @@ Building SmartBursary taught me how government systems *should* work. Fast. Tran
     link:'client-mgmt-iota.vercel.app',
     github:'github.com/ANDREW-WEKESA/client-mgmt',
     status:'Live',color:'var(--purple)',
-    readme:`# Client Management System 💼
+    readme:`# Client Management System
 
-## 🎯 The Freelance Chaos
-As a freelance developer, I was drowning in WhatsApp threads, lost email chains, and mental notes about which client wanted what. "Did they pay? What stage are we at? What did they *actually* ask for?" I needed a system. So I built one.
+## Overview
+A purpose-built client management system for freelance software development. Clients describe what they want to build via a structured intake form, and Andrew manages projects through a full pipeline dashboard.
 
-## ✨ Purpose-Built for Freelancing
-This isn't generic CRM bloat. It's a lean, focused client intake and project pipeline tool designed specifically for freelance developers (like me). Clients tell me what they need, I move them through stages, we both know exactly where we stand.
+## Features
+- Project intake form with structured questions
+- Pipeline stages: New → Quoted → Agreed → In Progress → Review → Delivered → Paid
+- Admin dashboard with status management
+- CSV export for reports
+- Email client directly from dashboard
 
-**How It Works:**
-- **Smart Intake Form**: Clients fill out a structured questionnaire. What do you want to build? What's your budget? What's your timeline? All the right questions, captured cleanly.
-- **8-Stage Pipeline**: New → Quoted → Agreed → In Progress → Review → Delivered → Paid. Drag, drop, done.
-- **Admin Dashboard**: I see all projects at a glance. Filter by status. Update stages with one click.
-- **Email Direct from Dashboard**: Click client name → compose email → send. No context switching.
-- **CSV Export**: Monthly reports for accounting. One click, all data.
-- **Cloudflare D1 Backend**: Serverless, fast, cheap. Perfect for a solo developer.
+## Tech Stack
+- Frontend: HTML · CSS · Vanilla JS
+- Backend: Cloudflare Workers · Hono
+- Database: Cloudflare D1 (SQLite)
 
-## 🏗️ Tech Stack
-- **Frontend**: HTML + CSS + Vanilla JS (no framework bloat)
-- **Backend**: Cloudflare Workers + Hono (edge-deployed REST API)
-- **Database**: Cloudflare D1 (SQLite at the edge)
-- **Deployment**: Vercel (frontend) + Cloudflare (backend)
+## Status
+🟢 Live
 
-## 📊 What It Solved
-- Client requests: **scattered everywhere → one centralized form**
-- Project status: **mental gymnastics → visual pipeline**
-- Follow-ups: **forgotten frequently → tracked automatically**
-- Invoicing data: **Excel nightmare → one-click CSV export**
-- System cost: **$0/month** (thanks, serverless!)
-
-## 🚀 Why I Built It This Way
-I could've used Trello or Notion. But I wanted *control*. Custom fields. My exact workflow. No subscription fees. No feature bloat. Just a system that works *my way*. Building it taught me Cloudflare D1, Hono framework, and how to design software for n=1 (myself). Sometimes the best tool is the one you build.
-
-## 🔗 Check It Out
-- **Live System**: https://client-mgmt-iota.vercel.app
-- **GitHub**: https://github.com/ANDREW-WEKESA/client-mgmt
-- **Status**: 🟢 Live · In Active Use · Serverless`
+## Links
+- Live: https://client-mgmt-iota.vercel.app
+- GitHub: https://github.com/ANDREW-WEKESA/client-mgmt`
   },
   {
     title:'FundiPro â€” Service Marketplace',
@@ -394,41 +310,29 @@ I could've used Trello or Notion. But I wanted *control*. Custom fields. My exac
     link:'fundipro-v21.vercel.app',
     github:'github.com/ANDREW-WEKESA/fundipro-v2',
     status:'Live',color:'var(--green)',
-    readme:`# FundiPro — Service Marketplace 🛠️
+    readme:`# FundiPro — Service Marketplace
 
-## 🎯 The Gap I Saw
-In Kenya, finding a good fundi (plumber, electrician, carpenter) is a word-of-mouth gamble. Skilled artisans have no professional online presence. Customers scroll through WhatsApp status hoping to find someone reliable. Both sides lose.
+## Overview
+FundiPro is a digital marketplace that connects fundis, artisans, and skilled technicians with customers across Kenya. The platform digitizes local service industries and provides skilled workers with a professional online presence.
 
-## ✨ FundiPro: The Bridge
-I built a digital marketplace that gives every fundi a professional storefront and gives customers a trusted discovery platform. Think "LinkedIn meets Upwork" but for Kenyan artisans.
+## Features
+- Professional storefronts for fundis and artisans
+- Service listings with images and pricing
+- Customer search and discovery
+- Vendor profile management
+- Image galleries for showcasing work
+- Search and filter capabilities
 
-**What Makes It Work:**
-- **Professional Storefronts**: Every fundi gets a customizable profile with photos, services, pricing, and customer reviews.
-- **Smart Discovery**: Customers search by service type, location, and ratings. Find the right person fast.
-- **Image Galleries**: Fundis showcase their best work. Pictures speak louder than words.
-- **Service Listings**: Clear pricing, service descriptions, availability. No more "tutaongea" negotiations.
-- **Vendor Management**: Fundis manage bookings, update services, track customer inquiries from one dashboard.
+## Tech Stack
+- Frontend: React · Vite
+- Backend: Node.js · Express
+- Database: MySQL
+- Deployment: Vercel
 
-## 🏗️ How It's Built
-- **Frontend**: React + Vite for fast, modern UI
-- **Backend**: Node.js + Express REST API
-- **Database**: MySQL for relational data (users, services, reviews)
-- **Deployment**: Vercel for global CDN delivery
-- **Features**: Real-time search, image upload/optimization, rating system
+## Status
+🟢 Live — actively growing client base
 
-## 📊 Why This Matters
-- **For Fundis**: Professional presence → more customers → higher income
-- **For Customers**: Verified artisans → quality work → peace of mind
-- **For Kenya**: Formal digital economy → skills recognition → job creation
-
-## � What I Learned
-Building FundiPro taught me marketplace dynamics: two-sided networks are hard. Fundis need *instant* value to sign up. Customers need *choices* to stay. I learned image optimization, search algorithms, and how to design for users with varying tech literacy. The hardest lesson: solving real problems requires understanding real people.
-
-## 🔗 Check It Out
-- **Live App**: https://fundipro-v21.vercel.app
-- **GitHub**: https://github.com/ANDREW-WEKESA/fundipro-v2
-- **Status**: 🟢 Live · Growing User Base`
-  },## Links
+## Links
 - Live: https://fundipro-v21.vercel.app
 - GitHub: https://github.com/ANDREW-WEKESA/fundipro-v2`
   },
@@ -438,47 +342,35 @@ Building FundiPro taught me marketplace dynamics: two-sided networks are hard. F
     link:'hms-frontend-gs6.pages.dev',
     github:'github.com/ANDREW-WEKESA/hms',
     status:'Live',color:'var(--cyan)',
-    readme:`# HMS — Hospital Management System 🏥
+    readme:`# HMS — Hospital Management System
 
-## 🎯 The Healthcare Crisis
-Walk into most Kenyan clinics and you'll see: paper files piled everywhere, handwritten prescriptions you can't read, appointment books that fill up without warning, doctors Googling symptoms mid-consultation. Healthcare delivery deserves better than chaos.
+## Overview
+A comprehensive hospital management platform built for Kenyan healthcare facilities. Designed to digitize patient records, streamline appointments, and provide AI-powered clinical support.
 
-## ✨ HMS: Digital Healthcare, Done Right
-I built a comprehensive hospital management system that handles *everything* a modern clinic needs — patient records, appointments, billing, analytics, and even AI-powered symptom checking. It's not just software; it's a complete digital transformation.
+## Modules
+- Patient Management — Registration, profiles, medical history
+- Appointments — Scheduling, calendar, SMS reminders
+- AI Symptom Checker — Powered by Anthropic Claude
+- Disease Library — Kenya-specific disease database
+- Analytics — Patient trends, visit analytics, reports
+- Billing — Invoice generation, payment tracking
+- Lab Results — Test ordering and results management
+- Multi-Hospital Dashboard
+- PWA Offline Support
 
-**Core Modules:**
-- **Patient Management**: Digital records replacing paper files. Full medical history, allergies, previous visits — all searchable in seconds.
-- **Smart Appointments**: Booking calendar with SMS reminders via Africa's Talking. No more missed appointments.
-- **AI Symptom Checker**: Powered by Anthropic Claude. Doctors get intelligent clinical suggestions in real-time.
-- **Disease Library**: Kenya-specific disease database. Malaria, typhoid, TB — proper local context.
-- **Analytics Dashboard**: Patient trends, visit patterns, revenue tracking. Data-driven healthcare.
-- **Billing Module**: Generate invoices, track payments, insurance claims. Financial transparency.
-- **Lab Integration**: Order tests, receive results, track everything digitally.
-- **Multi-Hospital Support**: One platform, multiple facilities. Scale as you grow.
-- **PWA Offline Mode**: Works even when internet drops. Critical for rural clinics.
+## Tech Stack
+- Frontend: React · Vite · TailwindCSS
+- Backend: Cloudflare Workers · Hono
+- Database: Cloudflare D1 (SQLite)
+- AI: Anthropic Claude API
+- SMS: Africa's Talking
 
-## 🏗️ Technical Excellence
-- **Frontend**: React + Vite + TailwindCSS (modern, fast, responsive)
-- **Backend**: Cloudflare Workers + Hono (edge computing, sub-50ms latency)
-- **Database**: Cloudflare D1 SQLite (relational + fast)
-- **AI**: Anthropic Claude API (medical-grade intelligence)
-- **SMS**: Africa's Talking (99.9% delivery rate)
-- **PWA**: Service workers + offline storage for reliability
+## Status
+🟢 Live & actively evolving
 
-## 📊 Real-World Impact
-- Patient records: **filing cabinets → instant digital search**
-- Appointment no-shows: **30% → 5% (SMS reminders work!)**
-- Diagnosis support: **Google searches → AI-powered suggestions**
-- Billing errors: **frequent → near-zero (automated)**
-- System uptime: **office hours only → 24/7 cloud access**
-
-## � What I Learned
-HMS pushed me to understand *actual* healthcare workflows. I shadowed doctors, interviewed nurses, watched reception chaos firsthand. The tech stack (Cloudflare edge + Claude AI + PWA) taught me how to build systems that work offline, respond instantly, and genuinely help people. Medicine isn't just code — it's lives.
-
-## 🔗 Experience It
-- **Live System**: https://hms-frontend-gs6.pages.dev
-- **GitHub**: https://github.com/ANDREW-WEKESA/hms
-- **Status**: 🟢 Production-Ready · AI-Powered · Offline-Capable`
+## Links
+- Live: https://hms-frontend-gs6.pages.dev
+- GitHub: https://github.com/ANDREW-WEKESA/hms`
   },
   {
     title:'FootballVerse â€” Football Analytics',
@@ -486,39 +378,26 @@ HMS pushed me to understand *actual* healthcare workflows. I shadowed doctors, i
     link:'github.com/ANDREW-WEKESA/FootballVerse',
     github:'github.com/ANDREW-WEKESA/FootballVerse',
     status:'Active',color:'var(--yellow)',
-    readme:`# FootballVerse — Football Analytics ⚽
+    readme:`# FootballVerse — Football Analytics
 
-## 🎯 The Beautiful Game, Quantified
-Football generates massive amounts of data — match stats, player performance, league tables, historical trends. But most of it is scattered across websites, locked in PDFs, or buried in APIs. I wanted one place to collect, analyze, and visualize football data the way *I* want to see it.
+## Overview
+FootballVerse is a football data and analytics platform focused on delivering insights, statistics, and automated data workflows for the beautiful game.
 
-## ✨ What I'm Building
-FootballVerse is my personal football analytics playground. It's a data pipeline that scrapes, processes, and analyzes football data from multiple sources. Think of it as a custom analytics engine for the beautiful game.
+## Features
+- Match data collection and storage
+- Player and team statistics
+- Automated data pipelines
+- Analytics and trend analysis
+- Browser automation for data gathering
 
-**What It Does:**
-- **Data Collection**: Automated browser scraping (Selenium) pulls match results, player stats, league standings from multiple sources.
-- **Data Processing**: Python + Pandas transforms raw HTML into clean datasets.
-- **Storage**: SQLite for structured data, JSON for quick API responses.
-- **Analysis**: Statistical trends, performance metrics, historical comparisons.
-- **Automation**: Scheduled runs keep data fresh without manual work.
+## Tech Stack
+- Language: Python
+- Automation: Selenium
+- Data: Pandas · NumPy
+- Storage: SQLite / JSON
 
-## 🏗️ Tech Stack
-- **Language**: Python (the data science workhorse)
-- **Automation**: Selenium (browser automation for scraping)
-- **Data Processing**: Pandas + NumPy (data manipulation and analysis)
-- **Storage**: SQLite (structured queries) + JSON (fast access)
-- **Workflow**: Scheduled cron jobs for fresh data
-
-## 📊 Why This Matters
-- **For Me**: I get football data *exactly* how I want it, not how websites decide to show it.
-- **For Learning**: Taught me web scraping ethics, data normalization, and handling inconsistent formats.
-- **For Fun**: Football + coding = passion project that never feels like work.
-
-## 🚀 What I'm Learning
-FootballVerse is teaching me data engineering: ETL pipelines, handling rate limits, cleaning messy scraped data, database design for sports analytics. It's also my testing ground for automation strategies and Python best practices. Plus, I finally understand why xG (expected goals) is overrated. 😄
-
-## � Follow Progress
-- **GitHub**: https://github.com/ANDREW-WEKESA/FootballVerse
-- **Status**: �🟡 Active Development · Growing Dataset
+## Status
+🟡 Active development
 
 ## Links
 - GitHub: https://github.com/ANDREW-WEKESA/FootballVerse`
@@ -529,34 +408,33 @@ FootballVerse is teaching me data engineering: ETL pipelines, handling rate limi
     link:'andrew-wekesa.github.io/fundipro-website',
     github:'github.com/ANDREW-WEKESA/fundipro-website',
     status:'Live',color:'var(--orange)',
-    readme:`# FundiPro Website 🌐
+    readme:`# FundiPro Website
 
-## 🎯 Why a Separate Marketing Site?
-FundiPro the app is powerful, but it needs a *front door* — a place where curious visitors learn what FundiPro is, see success stories, and decide to sign up. That's this website.
+## Overview
+Complete marketing website for the FundiPro service marketplace platform. Multi-page professional website showcasing services, features, and vendor ecosystem.
 
-## ✨ What It Does
-A clean, professional multi-page marketing site that tells the FundiPro story. No frameworks, no complexity — just HTML/CSS/JS that loads fast and converts visitors into users.
+## Pages
+- Home — Hero section, features overview, CTA
+- Services — Complete service catalog and categories
+- About — Platform story, mission, and team
+- Contact — Contact forms and support information
+- Vendors — Featured vendors and success stories
 
-**Key Pages:**
-- **Home**: Hero section with clear value prop, feature highlights, strong CTAs
-- **Services**: Full catalog of service categories (plumbing, electrical, carpentry, etc.)
-- **About**: Platform mission, vision, and the problem we're solving
-- **Vendors**: Featured fundis showcasing success stories
-- **Contact**: Multiple ways to reach us
+## Features
+- Multi-page navigation
+- Service category browsing
+- Vendor showcase section
+- Contact forms
+- Responsive design
+- SEO-optimized content
 
-## 🏗️ Built With
-- Pure HTML + CSS + JavaScript (no framework bloat)
-- Multi-page architecture for SEO
-- GitHub Pages (free, fast, reliable)
-- Mobile-responsive design
+## Tech Stack
+- HTML · CSS · JavaScript
+- Multi-page architecture
+- GitHub Pages deployment
 
-## 📊 Why It Matters
-A good app without a good landing page is invisible. This site is the bridge between "I need a fundi" and "I'm signing up for FundiPro."
-
-## 🔗 Visit It
-- **Live Site**: https://andrew-wekesa.github.io/fundipro-website/
-- **GitHub**: https://github.com/ANDREW-WEKESA/fundipro-website
-- **Status**: 🟢 Live · SEO-Optimized
+## Status
+🟢 Live
 
 ## Links
 - Live: https://andrew-wekesa.github.io/fundipro-website/
@@ -568,35 +446,26 @@ A good app without a good landing page is invisible. This site is the bridge bet
     link:'hms-fundipro-websites-hms.vercel.app',
     github:'github.com/ANDREW-WEKESA/hms-website',
     status:'Live',color:'var(--cyan)',
-    readme:`# HMS Website 🌐
+    readme:`# HMS Website
 
-## 🎯 Healthcare Needs Trust
-Hospitals won't adopt software without understanding it first. The HMS Website is where we build that trust — showcasing features, explaining benefits, and proving value before any demo call.
+## Overview
+Professional marketing website for the Hospital Management System (HMS). Comprehensive showcase of healthcare management platform capabilities, modules, and benefits.
 
-## ✨ What Makes It Work
-A professional healthcare-focused marketing site that speaks to clinic owners, hospital administrators, and healthcare investors. Clear messaging, strong visuals, compelling case for digital transformation.
+## Features
+- Healthcare-focused design
+- Complete module showcase
+- AI capabilities highlight
+- Benefits for healthcare facilities
+- Patient management overview
+- Appointment system features
+- Billing & analytics sections
+- Kenya-specific healthcare focus
+- Professional medical branding
 
-**What's Inside:**
-- **Product Overview**: Complete HMS module breakdown (patients, billing, AI, analytics)
-- **AI Feature Spotlight**: Highlighting Claude-powered symptom checker
-- **Benefits Section**: Why clinics need HMS (efficiency, accuracy, cost savings)
-- **Kenya-Specific Focus**: Addressing local healthcare challenges
-- **Professional Medical Branding**: Design that feels credible and clinical
-- **Clear CTAs**: Book demo, request pricing, contact sales
-
-## 🏗️ Tech Stack
-- HTML + CSS + JavaScript (fast, clean, professional)
-- Healthcare-optimized design system
-- Vercel deployment (global CDN)
-- Mobile-responsive layout
-
-## 📊 The Mission
-Every healthcare facility that sees this site should think: "We need this." That's conversion.
-
-## 🔗 See It
-- **Live Site**: https://hms-fundipro-websites-hms.vercel.app
-- **GitHub**: https://github.com/ANDREW-WEKESA/hms-website
-- **Status**: 🟢 Live · Professional · Healthcare-Focused
+## Tech Stack
+- HTML · CSS · JavaScript
+- Healthcare-optimized design
+- Vercel deployment
 
 ## Status
 🟢 Live
@@ -611,50 +480,36 @@ Every healthcare facility that sees this site should think: "We need this." That
     link:'andrew-wekesa.vercel.app',
     github:'github.com/ANDREW-WEKESA/portfolio',
     status:'Live',color:'var(--green)',
-    readme:`# Portfolio — Terminal CV 💻
+    readme:`# Portfolio — Terminal CV
 
-## 🎯 Why a Terminal Portfolio?
-Every dev portfolio looks the same: hero section, projects grid, contact form, repeat. I wanted something *memorable*. Something that shows I actually code. Something that makes visitors think: "This person gets it."
+## Overview
+An interactive developer portfolio designed as a Linux terminal emulator. Visitors explore Andrew's profile by typing commands — no buttons, no scrolling sections, just a terminal.
 
-## ✨ What You're Looking At
-This isn't just a website — it's a fully interactive Linux terminal emulator in your browser. Visitors don't scroll; they *type commands*. Want to see my projects? Type \`projects\`. Want my contact? Type \`contact\`. It's exploration through interaction.
+## Features
+- Fake boot sequence with BIOS animation
+- ASCII art banner
+- CRT scanline overlay + vignette
+- Animated background grid
+- Live clock in titlebar
+- Full command set with tab autocomplete
+- Arrow key command history
 
-**What Makes It Special:**
-- **Boot Sequence**: Fake BIOS animation on load. Pure theatrics.
-- **Command System**: 15+ working commands with tab autocomplete and arrow key history.
-- **Terminal Aesthetics**: CRT scanlines, vignette overlay, animated grid background, live clock, glassmorphism effects.
-- **One File**: The entire portfolio is *one HTML file*. No build step. No framework. Just HTML/CSS/JS.
-- **Fully Responsive**: Works on mobile (touch keyboard) and desktop equally well.
-- **Easter Eggs**: Hidden commands and surprises for those who explore.
+## Commands
+whoami · projects · skills · contact · philosophy · stats · neofetch · ls · cat · cd · github · email
 
-**Available Commands:**
-\`whoami\` · \`projects\` · \`skills\` · \`contact\` · \`philosophy\` · \`stats\` · \`neofetch\` · \`ls\` · \`cat\` · \`cd\` · \`pwd\` · \`github\` · \`email\` · \`history\` · \`clear\`
+## Tech Stack
+- Pure HTML · CSS · Vanilla JavaScript
+- No framework · No build step · Single file
 
-## 🏗️ How It's Built
-- **No Framework**: Pure HTML + CSS + JavaScript. Zero dependencies.
-- **Terminal Logic**: Custom command parser with autocomplete, history, and file system simulation.
-- **Animations**: CSS keyframes for boot sequence, grid pulse, orbital floats, scanlines.
-- **Design**: Monospace font (JetBrains Mono), green terminal aesthetic, carefully crafted color palette.
-- **Deployment**: Vercel (instant global CDN)
+## Status
+🟢 Live
 
-## 📊 Why This Approach Works
-- **Memorable**: People remember the terminal portfolio guy.
-- **Shows Skill**: "If you can build this, you can build anything."
-- **Interactive**: Visitors spend 3-5 minutes exploring vs 30 seconds scrolling.
-- **Lightweight**: One file, 54KB gzipped. Loads instantly.
-- **Unique**: Stands out in a sea of Bootstrap templates.
-
-## 🚀 What I Learned
-Building this taught me DOM manipulation without React, CSS animations without libraries, and how to design interactions that *delight*. Every pixel, every timing curve, every command response was intentional. It's not just a portfolio — it's a statement.
-
-## 🔗 You're Already Here
-- **Live (This Site)**: https://andrew-wekesa.vercel.app
-- **GitHub**: https://github.com/ANDREW-WEKESA/portfolio
-- **Status**: 🟢 Live · Interactive · One File · Zero Dependencies
-
-Type \`help\` to see all commands. Type \`neofetch\` for system info. Have fun exploring! 🚀`
-  }
+## Links
+- Live: https://andrew-wekesa.vercel.app
+- GitHub: https://github.com/ANDREW-WEKESA/portfolio`
+  },
 ];
+
 
 function cmdHelp(){
   blank();
@@ -753,16 +608,15 @@ function cmdProjects(){
         <a class="p-link" href="https://${p.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">â†— ${p.link}</a>
         <a class="p-link" href="https://${p.github}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--muted2)">âŽ‡ ${p.github.replace('github.com/','')}</a>
       </div>
-      <div class="readme-body">${readmeHtml}</div>`;
+      <div class="readme-body" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border2)">${readmeHtml}</div>`;
     card.addEventListener('click',()=>{
       const body=card.querySelector('.readme-body');
       const toggle=card.querySelector('.readme-toggle');
-      const isOpen=body.classList.contains('open');
-      body.classList.toggle('open');
-      toggle.classList.toggle('open');
-      toggle.textContent=isOpen?'README ▸':'README ▾';
-      card.style.borderLeftColor=isOpen?p.color:p.color.replace('var(','').replace(')','').trim();
-      if(!isOpen){setTimeout(()=>{output.scrollTop=output.scrollHeight;},100);}
+      const open=body.style.display==='none';
+      body.style.display=open?'block':'none';
+      toggle.textContent=open?'README â–¾':'README â–¸';
+      card.style.borderLeftColor=open?p.color.replace('var(','').replace(')','').trim():p.color;
+      if(open){setTimeout(()=>{output.scrollTop=output.scrollHeight;},100);}
     });
     output.appendChild(card);
   });
@@ -791,7 +645,7 @@ function cmdSkills(){
 function cmdStats(){
   blank();print(`  <span style="color:var(--yellow);font-weight:700">[ STATS ]</span>`,'white');blank();
   const grid=document.createElement('div');grid.className='stat-grid';
-  [['9','PROJECTS'],['3+','YEARS CODING'],['Y3','BSc YEAR'],['9','LIVE APPS'],['2','KENYAN APIs'],['âˆž','REQUIREMENTS'],['ðŸ‡°ðŸ‡ª','KENYA'],['ðŸŒ','MISSION']].forEach(([val,lbl])=>{const c=document.createElement('div');c.className='stat-card';c.innerHTML=`<div class="stat-val">${val}</div><div class="stat-lbl">${lbl}</div>`;grid.appendChild(c);});
+  [['7','PROJECTS'],['3+','YEARS CODING'],['Y3','BSc YEAR'],['7','LIVE APPS'],['2','KENYAN APIs'],['âˆž','REQUIREMENTS'],['ðŸ‡°ðŸ‡ª','KENYA'],['ðŸŒ','MISSION']].forEach(([val,lbl])=>{const c=document.createElement('div');c.className='stat-card';c.innerHTML=`<div class="stat-val">${val}</div><div class="stat-lbl">${lbl}</div>`;grid.appendChild(c);});
   output.appendChild(grid);blank();output.scrollTop=output.scrollHeight;
 }
 
