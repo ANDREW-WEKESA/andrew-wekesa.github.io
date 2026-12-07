@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-Pesa Payment Test</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #555;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .status.info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+      display: block;
+    }
+
+    .status.pending {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+      display: block;
+    }
+
+    .mpesa-logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .mpesa-logo svg {
+      width: 80px;
+      height: 80px;
+    }
+
+    .info-box {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .info-box strong {
+      color: #333;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="mpesa-logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="45" fill="#00a651"/>
+        <text x="50" y="60" font-size="40" font-weight="bold" fill="white" text-anchor="middle">M</text>
+      </svg>
+    </div>
+
+    <h1>M-Pesa Payment Test</h1>
+    <p class="subtitle">Test your STK Push integration</p>
+
+    <div class="info-box">
+      <strong>Sandbox Testing:</strong><br>
+      Phone: 254708374149<br>
+      PIN: 1234<br>
+      Environment: Sandbox
+    </div>
+
+    <form id="paymentForm">
+      <div class="form-group">
+        <label for="apiUrl">Worker URL</label>
+        <input 
+          type="url" 
+          id="apiUrl" 
+          value="http://localhost:8787"
+          placeholder="https://your-worker.workers.dev"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          value="254708374149"
+          placeholder="254712345678"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount (KES)</label>
+        <input 
+          type="number" 
+          id="amount" 
+          value="1"
+          min="1"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="reference">Account Reference</label>
+        <input 
+          type="text" 
+          id="reference" 
+          value="TEST001"
+          maxlength="12"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="description">Transaction Description</label>
+        <input 
+          type="text" 
+          id="description" 
+          value="Test Payment"
+          maxlength="13"
+          required
+        >
+      </div>
+
+      <button type="submit" id="payBtn">
+        Initiate Payment
+      </button>
+
+      <button type="button" id="queryBtn" style="display:none; background:#28a745;">
+        Check Payment Status
+      </button>
+    </form>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script>
+    let currentCheckoutId = null;
+    let statusCheckInterval = null;
+
+    const form = document.getElementById('paymentForm');
+    const payBtn = document.getElementById('payBtn');
+    const queryBtn = document.getElementById('queryBtn');
+    const statusDiv = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await initiatePayment();
+    });
+
+    queryBtn.addEventListener('click', async () => {
+      if (currentCheckoutId) {
+        await checkPaymentStatus(currentCheckoutId, true);
+      }
+    });
+
+    async function initiatePayment() {
+      const apiUrl = document.getElementById('apiUrl').value;
+      const phone = document.getElementById('phone').value;
+      const amount = document.getElementById('amount').value;
+      const reference = document.getElementById('reference').value;
+      const description = document.getElementById('description').value;
+
+      showStatus('info', 'Initiating payment...<div class="spinner"></div>');
+      payBtn.disabled = true;
+
+      try {
+        const response = await fetch(`${apiUrl}/pay`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            phone: phone,
+            amount: parseFloat(amount),
+            reference: reference,
+            description: description
+          })
+        });
+
+        const result = await response.json();
+        console.log('Payment response:', result);
+
+        if (result.success) {
+          currentCheckoutId = result.CheckoutRequestID;
+          
+          showStatus('pending', `
+            ✓ Payment request sent!<br>
+            <strong>CheckoutRequestID:</strong> ${result.CheckoutRequestID}<br>
+            <strong>Message:</strong> ${result.CustomerMessage}<br><br>
+            Check your phone to enter M-Pesa PIN...<div class="spinner"></div>
+          `);
+
+          queryBtn.style.display = 'block';
+          
+          // Auto-check status every 5 seconds
+          startStatusCheck(currentCheckoutId);
+        } else {
+          showStatus('error', `
+            ✗ Payment failed<br>
+            <strong>Error:</strong> ${result.ResponseDescription || result.error}
+          `);
+        }
+      } catch (error) {
+        console.error('Payment error:', error);
+        showStatus('error', `✗ Network error: ${error.message}`);
+      } finally {
+        payBtn.disabled = false;
+      }
+    }
+
+    async function checkPaymentStatus(checkoutId, manual = false) {
+      const apiUrl = document.getElementById('apiUrl').value;
+
+      try {
+        const response = await fetch(`${apiUrl}/query`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            checkoutRequestID: checkoutId
+          })
+        });
+
+        const result = await response.json();
+        console.log('Query response:', result);
+
+        if (result.ResultCode === '0') {
+          // Success
+          stopStatusCheck();
+          showStatus('success', `
+            ✓ Payment successful!<br>
+            <strong>Result:</strong> ${result.ResultDesc}
+          `);
+          queryBtn.style.display = 'none';
+        } else if (result.ResultCode === '1037') {
+          // Still pending (user hasn't entered PIN)
+          if (manual) {
+            showStatus('pending', 'Payment still pending. User hasn\'t entered PIN yet.');
+          }
+        } else {
+          // Failed
+          stopStatusCheck();
+          showStatus('error', `
+            ✗ Payment failed<br>
+            <strong>Code:</strong> ${result.ResultCode}<br>
+            <strong>Reason:</strong> ${result.ResultDesc}
+          `);
+          queryBtn.style.display = 'none';
+        }
+      } catch (error) {
+        console.error('Query error:', error);
+        if (manual) {
+          showStatus('error', `✗ Query error: ${error.message}`);
+        }
+      }
+    }
+
+    function startStatusCheck(checkoutId) {
+      stopStatusCheck(); // Clear any existing interval
+      
+      let attempts = 0;
+      const maxAttempts = 24; // 2 minutes (24 * 5 seconds)
+      
+      statusCheckInterval = setInterval(async () => {
+        attempts++;
+        await checkPaymentStatus(checkoutId);
+        
+        if (attempts >= maxAttempts) {
+          stopStatusCheck();
+          showStatus('info', `
+            ⏱ Status check timeout.<br>
+            Use "Check Payment Status" button to manually verify.
+          `);
+        }
+      }, 5000); // Check every 5 seconds
+    }
+
+    function stopStatusCheck() {
+      if (statusCheckInterval) {
+        clearInterval(statusCheckInterval);
+        statusCheckInterval = null;
+      }
+    }
+
+    function showStatus(type, message) {
+      statusDiv.className = `status ${type}`;
+      statusDiv.innerHTML = message;
+      statusDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Clear status check on page unload
+    window.addEventListener('beforeunload', stopStatusCheck);
+  </script>
+</body>
+</html>

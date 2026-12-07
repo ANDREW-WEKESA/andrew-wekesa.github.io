@@ -1,0 +1,21 @@
+name = "mpesa-integration"
+main = "mpesa.js"
+compatibility_date = "2024-01-01"
+
+# Environment variables (use wrangler secret put for sensitive values)
+[vars]
+MPESA_ENVIRONMENT = "sandbox"  # Change to "production" when ready
+MPESA_BUSINESS_SHORT_CODE = "174379"  # Sandbox default, change to your Paybill
+MPESA_CALLBACK_URL = "https://mpesa-integration.your-subdomain.workers.dev/mpesa/callback"
+
+# Add secrets with: wrangler secret put MPESA_CONSUMER_KEY
+# Required secrets:
+# - MPESA_CONSUMER_KEY
+# - MPESA_CONSUMER_SECRET
+# - MPESA_PASSKEY (get from Daraja Portal)
+
+# For production:
+# - Update MPESA_BUSINESS_SHORT_CODE to your Paybill number
+# - Update MPESA_ENVIRONMENT to "production"
+# - Update MPESA_CALLBACK_URL to your production Worker URL
+# - Add production credentials as secrets

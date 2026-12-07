@@ -1,0 +1,27 @@
+{
+  "name": "mpesa-integration",
+  "version": "1.0.0",
+  "description": "M-Pesa STK Push integration for Cloudflare Workers with Co-op Bank auto-sweep",
+  "main": "mpesa.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "mpesa",
+    "daraja",
+    "stk-push",
+    "cloudflare-workers",
+    "payment",
+    "kenya",
+    "coop-bank"
+  ],
+  "author": "Andrew Wekesa",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
