@@ -42,6 +42,18 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 #output::-webkit-scrollbar-track{background:transparent}
 #output::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 #output::-webkit-scrollbar-thumb:hover{background:var(--green-dim)}
+.readme-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;padding:40px 20px;overflow-y:auto}
+.readme-modal.active{display:flex;align-items:flex-start;justify-content:center}
+.readme-container{background:var(--bg);border:1px solid var(--border2);border-radius:8px;max-width:800px;width:100%;margin:20px auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.readme-header{padding:16px 20px;border-bottom:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.readme-title{color:var(--yellow);font-weight:700;font-size:14px}
+.readme-close{color:var(--red);cursor:pointer;font-size:20px;padding:0 8px;transition:color .2s}
+.readme-close:hover{color:var(--white)}
+.readme-content{padding:24px;max-height:70vh;overflow-y:auto;color:var(--white)}
+.readme-content::-webkit-scrollbar{width:6px}
+.readme-content::-webkit-scrollbar-track{background:transparent}
+.readme-content::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.readme-content::-webkit-scrollbar-thumb:hover{background:var(--green-dim)}
 #input-area{display:flex;align-items:center;padding:11px 28px 15px;flex-shrink:0;border-top:1px solid var(--border2);background:linear-gradient(0deg,var(--bg2),var(--bg));box-shadow:0 -1px 0 rgba(0,255,136,.08),inset 0 1px 0 rgba(0,255,136,.04);position:relative;z-index:10}
 #prompt-label{white-space:nowrap;user-select:none;display:flex;align-items:center}
 .pl-user{color:var(--green);font-weight:500}.pl-at{color:var(--muted)}.pl-host{color:var(--cyan);font-weight:500}.pl-sep{color:var(--muted)}.pl-path{color:var(--blue)}.pl-dollar{color:var(--green);margin-right:10px;font-weight:700}
@@ -99,6 +111,15 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       <span class="pl-user">andrew</span><span class="pl-at">@</span><span class="pl-host">portfolio</span><span class="pl-sep">:</span><span class="pl-path" id="cwd">~</span><span class="pl-dollar"> $</span>
     </span>
     <input id="cmd-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus />
+  </div>
+</div>
+<div class="readme-modal" id="readmeModal">
+  <div class="readme-container">
+    <div class="readme-header">
+      <span class="readme-title" id="readmeTitle"></span>
+      <span class="readme-close" onclick="closeReadme()">✕</span>
+    </div>
+    <div class="readme-content" id="readmeContent"></div>
   </div>
 </div>
 <script>
@@ -638,21 +659,14 @@ function cmdProjects(){
       <div style="display:flex;gap:12px;margin-top:6px;flex-wrap:wrap">
         <a class="p-link" href="https://${p.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ ${p.link}</a>
         <a class="p-link" href="https://${p.github}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--muted2)">⎇ ${p.github.replace('github.com/','')}</a>
-      </div>
-      <div class="readme-body" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border2)">${readmeHtml}</div>`;
+      </div>`;
     card.addEventListener('click',()=>{
-      const body=card.querySelector('.readme-body');
-      const toggle=card.querySelector('.readme-toggle');
-      const open=body.style.display==='none';
-      body.style.display=open?'block':'none';
-      toggle.textContent=open?'README ▾':'README ▸';
-      card.style.borderLeftColor=open?p.color.replace('var(','').replace(')','').trim():p.color;
-      if(open){setTimeout(()=>{output.scrollTop=output.scrollHeight;},100);}
+      openReadme(p.title, readmeHtml);
     });
     output.appendChild(card);
   });
   blank();
-  print(`  <span style="color:var(--muted2)">Click any project card to expand its README</span>`,'muted');
+  print(`  <span style="color:var(--muted2)">Click any project card to open its README</span>`,'muted');
   output.scrollTop=output.scrollHeight;
 }
 
@@ -741,6 +755,20 @@ function cmdPwd(){print('/home/'+currentDir.replace('~','andrew'));}
 function cmdGithub(){print(`  Opening github.com/ANDREW-WEKESA ...`,'info');setTimeout(()=>window.open('https://github.com/ANDREW-WEKESA','_blank'),300);}
 function cmdEmail(){print(`  Opening email to andrewekesa675@gmail.com ...`,'info');setTimeout(()=>window.open('mailto:andrewekesa675@gmail.com','_blank'),300);}
 function cmdHistoryCmd(){if(!cmdHistory.length){print('  No history yet.','muted');return;}blank();[...cmdHistory].reverse().forEach((c,i)=>{print(`  <span style="color:var(--muted2)">${String(i+1).padStart(3)}</span>  <span style="color:var(--white)">${esc(c)}</span>`,'muted');});blank();}
+
+function openReadme(title, content){
+  document.getElementById('readmeTitle').textContent=title;
+  document.getElementById('readmeContent').innerHTML=content;
+  document.getElementById('readmeModal').classList.add('active');
+}
+
+function closeReadme(){
+  document.getElementById('readmeModal').classList.remove('active');
+}
+
+document.getElementById('readmeModal').addEventListener('click',(e)=>{
+  if(e.target.id==='readmeModal'){closeReadme();}
+});
 
 function cmdPages(){
   blank();
